@@ -7,6 +7,7 @@ import {
   globalErrorHandler,
   notFoundHandler,
 } from "./middleware/error.middleware";
+import { setupSwagger } from "./swagger/swagger";
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/uploads", express.static("uploads"));
+setupSwagger(app);
 
 app.get("/health", (_req, res) => {
   res.status(200).json({
