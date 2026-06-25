@@ -1,0 +1,6 @@
+export const APPLICATION_STATUS = {
+  DRAFT: "DRAFT",
+  BRE_FAILED: "BRE_FAILED",
+  BRE_PASSED: "BRE_PASSED",
+  SUBMITTED: "SUBMITTED",
+} as const;
