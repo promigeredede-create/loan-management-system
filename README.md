@@ -11,7 +11,7 @@ The system manages the complete lending lifecycle including borrower onboarding,
 ## Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/BhardwajAditya-github/loan-management-system.git
 
 cd loan-management-system
 ```
@@ -273,40 +273,6 @@ SI = (P × R × T) / (365 × 100)
 - Sanction
 - Disbursement
 - Collection
-
----
-
-# Screenshots
-
-Add screenshots here before submission.
-
-```
-docs/
-
-login.png
-
-borrower-dashboard.png
-
-sales-dashboard.png
-
-sanction-dashboard.png
-
-collection-dashboard.png
-
-swagger.png
-```
-
-Example
-
-```
-![Login](docs/login.png)
-
-![Borrower Dashboard](docs/borrower-dashboard.png)
-
-![Swagger](docs/swagger.png)
-```
-
----
 
 # Testing
 
