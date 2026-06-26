@@ -40,16 +40,45 @@ const generateLoanNumber = (): string => {
 };
 
 const getActiveApplicationForBorrower = async (borrowerId: string) => {
-  return Application.findOne({
+  const application = await Application.findOne({
     borrowerId: new Types.ObjectId(borrowerId),
     status: {
       $in: [
         APPLICATION_STATUS.DRAFT,
         APPLICATION_STATUS.BRE_FAILED,
         APPLICATION_STATUS.BRE_PASSED,
+        APPLICATION_STATUS.SUBMITTED,
       ],
     },
   }).sort({ createdAt: -1 });
+
+  if (!application) {
+    return null;
+  }
+
+  // Draft / BRE applications are always active
+  if (application.status !== APPLICATION_STATUS.SUBMITTED) {
+    return application;
+  }
+
+  // Submitted application is active only while its loan is not closed
+  if (!application.loanNumber) {
+    return application;
+  }
+
+  const loan = await Loan.findOne({
+    loanNumber: application.loanNumber,
+  }).select("status");
+
+  if (!loan) {
+    return application;
+  }
+
+  if (loan.status === LOAN_STATUS.CLOSED) {
+    return null;
+  }
+
+  return application;
 };
 
 export const savePersonalDetails = async (
